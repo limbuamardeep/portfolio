@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Amardeep Limbu - Portfolio
 
-## Getting Started
+A Next.js App Router portfolio built with TypeScript, Tailwind CSS, and pnpm.
 
-First, run the development server:
+## Development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Requires Node.js 22 and pnpm 12.
+
+```sh
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Checks
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+pnpm lint
+pnpm typecheck
+pnpm audit --prod --audit-level high
+pnpm build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The GitHub Actions workflow runs the same checks on pushes to `main` and pull
+requests.
 
-## Learn More
+## Writeups
 
-To learn more about Next.js, take a look at the following resources:
+Writeups are Markdown files in `content/writeups/`. Copy
+`content/writeups/_template.md`, replace its example frontmatter and content,
+and set `draft: false` or remove the `draft` property to publish it. Draft
+files are not listed or built as pages. Raw HTML is not enabled when Markdown
+is rendered.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Security and deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The app sets a Content Security Policy and browser security headers in
+`next.config.ts`. The policy permits inline scripts for Next.js hydration; do
+not add inline event handlers, third-party scripts, or unreviewed content.
+There are no runtime secrets or external service credentials in this app.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy the repository to Vercel using the standard Next.js project settings.
+No environment variables are required for the portfolio.
