@@ -5,10 +5,30 @@ import remarkGfm from "remark-gfm";
 import { ArrowLeft } from "lucide-react";
 import { DecryptText } from "@/components/DecryptText";
 import { formatDate, getWriteup, getWriteups } from "@/lib/writeups";
+import type { Metadata } from "next";
+import { createMetadata, siteName, siteUrl } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const writeups = await getWriteups();
   return writeups.map((writeup) => ({ slug: writeup.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const writeup = await getWriteup(slug);
+  if (!writeup) return {};
+
+  return createMetadata({
+    title: writeup.title,
+    description: writeup.summary,
+    path: `/writeups/${writeup.slug}`,
+    type: "article",
+    publishedTime: writeup.date,
+  });
 }
 
 export default async function WriteupPage({
@@ -20,8 +40,26 @@ export default async function WriteupPage({
   const writeup = await getWriteup(slug);
   if (!writeup) notFound();
 
+  const articleStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: writeup.title,
+    description: writeup.summary,
+    datePublished: writeup.date,
+    author: {
+      "@type": "Person",
+      name: siteName,
+      url: siteUrl,
+    },
+    mainEntityOfPage: `${siteUrl}/writeups/${writeup.slug}`,
+  };
+
   return (
     <article className="page-width rise-in py-10 md:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleStructuredData) }}
+      />
       <Link
         href="/writeups"
         className="text-link"

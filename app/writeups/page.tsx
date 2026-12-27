@@ -1,6 +1,15 @@
 import { DecryptText } from "@/components/DecryptText";
 import { WriteupList } from "@/components/WriteupList";
 import { getWriteups } from "@/lib/writeups";
+import type { Metadata } from "next";
+import { createMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createMetadata({
+  title: "Writeups",
+  description:
+    "Technical project writeups and development notes by Amardeep Limbu.",
+  path: "/writeups",
+});
 
 export default async function WriteupsPage() {
   const writeups = await getWriteups();

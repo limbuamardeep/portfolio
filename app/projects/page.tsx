@@ -1,6 +1,15 @@
 import { DecryptText } from "@/components/DecryptText";
 import { ProjectList } from "@/components/ProjectList";
 import { projects } from "@/data/projects";
+import type { Metadata } from "next";
+import { createMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createMetadata({
+  title: "Projects",
+  description:
+    "Explore full-stack, security, applied AI, and machine learning projects by Amardeep Limbu.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

@@ -10,6 +10,15 @@ import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { getWriteups } from "@/lib/writeups";
+import type { Metadata } from "next";
+import { createMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createMetadata({
+  title: "Amardeep Limbu",
+  description:
+    "Amardeep Limbu is a junior full-stack developer in Kathmandu building web applications, APIs, security tools, and applied AI projects.",
+  path: "/",
+});
 
 export default async function HomePage() {
   const writeups = (await getWriteups()).slice(0, 3);

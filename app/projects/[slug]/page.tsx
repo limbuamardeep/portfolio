@@ -6,8 +6,25 @@ import { DecryptText } from "@/components/DecryptText";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { VaultFlow } from "@/components/VaultFlow";
 import { projects } from "@/data/projects";
+import type { Metadata } from "next";
+import { createMetadata, siteUrl } from "@/lib/seo";
 
 const secureVault = projects.find((project) => project.slug === "secure-vault");
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  if (slug !== "secure-vault" || !secureVault) return {};
+
+  return createMetadata({
+    title: "Secure Vault",
+    description: secureVault.description,
+    path: "/projects/secure-vault",
+  });
+}
 
 const limitations = [
   "The reviewed login and recovery routes do not implement rate limiting, leaving repeated password guesses unthrottled.",
@@ -37,8 +54,27 @@ export default async function SecureVaultCaseStudy({
   const { slug } = await params;
   if (slug !== "secure-vault" || !secureVault) notFound();
 
+  const projectStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: "Secure Vault",
+    description: secureVault.description,
+    url: `${siteUrl}/projects/secure-vault`,
+    codeRepository: secureVault.repository,
+    programmingLanguage: secureVault.stack,
+    author: {
+      "@type": "Person",
+      name: "Amardeep Limbu",
+      url: siteUrl,
+    },
+  };
+
   return (
     <article className="page-width rise-in py-10 md:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectStructuredData) }}
+      />
       <Link
         href="/projects"
         className="text-link"
