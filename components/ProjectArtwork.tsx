@@ -20,7 +20,6 @@ export function ProjectArtwork({
     // Same name on both pages, so the artwork glides between the list and the case study.
     <ViewTransition name={`artwork-${kind}`} share="morph" default="none">
       <div
-        aria-hidden="true"
         className={cn(
           "relative aspect-[16/10] overflow-hidden",
           // Preloaded artwork is above the fold, where a scroll reveal would leave it half cropped.
@@ -34,7 +33,7 @@ export function ProjectArtwork({
         {kind === "vault" && (
           <Image
             src="/secure-vault-preview.png"
-            alt=""
+            alt="Secure Vault password manager interface preview"
             fill
             preload={preload}
             fetchPriority={preload ? "high" : undefined}
