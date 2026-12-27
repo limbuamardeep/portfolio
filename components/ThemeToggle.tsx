@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
@@ -23,10 +24,31 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   const isDark = resolvedTheme === "dark";
 
+  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const next = isDark ? "light" : "dark";
+    const root = document.documentElement;
+    if (
+      !document.startViewTransition ||
+      root.dataset.themeReveal !== undefined ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setTheme(next);
+      return;
+    }
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    root.style.setProperty("--reveal-x", `${left + width / 2}px`);
+    root.style.setProperty("--reveal-y", `${top + height / 2}px`);
+    root.dataset.themeReveal = "";
+    // flushSync: the browser captures the new theme as soon as this callback returns.
+    document
+      .startViewTransition(() => flushSync(() => setTheme(next)))
+      .finished.finally(() => delete root.dataset.themeReveal);
+  };
+
   return (
     <button
       type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={toggle}
       className={cn(
         "inline-flex h-11 w-11 items-center justify-center rounded-sm text-muted transition-colors hover:bg-surface hover:text-foreground",
         className,

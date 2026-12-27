@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CipherDemo } from "@/components/CipherDemo";
 import { ContactSection } from "@/components/ContactSection";
 import { ProjectList } from "@/components/ProjectList";
@@ -30,12 +30,20 @@ export default async function HomePage() {
             interface to the API.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link href="#work" className="button-primary">
+            <Link href="#work" className="button-primary max-sm:w-full max-sm:justify-center">
               View my work <ArrowRight aria-hidden="true" />
             </Link>
             <Link href="/contact" className="text-link">
               Get in touch
             </Link>
+            <a
+              href="/amardeep-limbu-cv.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="text-link"
+            >
+              View CV <ArrowUpRight aria-hidden="true" />
+            </a>
           </div>
         </div>
         <CipherDemo />
@@ -86,7 +94,7 @@ export default async function HomePage() {
 
       <section
         id="skills"
-        className="scroll-mt-16 bg-panel py-14 text-panel-foreground md:py-20"
+        className="scroll-mt-16 py-14 md:py-20"
         aria-labelledby="skills-heading"
       >
         <div className="page-width">

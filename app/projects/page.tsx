@@ -1,3 +1,4 @@
+import { DecryptText } from "@/components/DecryptText";
 import { ProjectList } from "@/components/ProjectList";
 import { projects } from "@/data/projects";
 
@@ -6,7 +7,7 @@ export default function ProjectsPage() {
     <div className="page-width rise-in py-14 md:py-20">
       <header className="max-w-2xl pb-10">
         <h1 className="page-title">
-          Projects
+          <DecryptText text="Projects" />
         </h1>
         <p className="mt-5 text-lg leading-8 text-muted">
           A small collection of personal and team projects across frontend

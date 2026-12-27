@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { CopyButton } from "@/components/CopyButton";
+import { DecryptText } from "@/components/DecryptText";
 import { cn } from "@/lib/utils";
 
 const email = "limbuamardeep18@gmail.com";
@@ -11,6 +12,7 @@ const profiles = [
     handle: "Amardeep Limbu",
     href: "https://www.linkedin.com/in/amardeep-limbu-b56b3b369",
   },
+  { label: "CV", handle: "View PDF", href: "/amardeep-limbu-cv.pdf" },
 ];
 
 const row = "contact-row relative grid min-h-18 items-center gap-x-4 py-3 sm:grid-cols-[6rem_1fr]";
@@ -29,7 +31,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
           id="contact-heading"
           className={cn("text-balance", standalone ? "page-title" : "section-title reveal")}
         >
-          Have a project, question, or opportunity?
+          <DecryptText text="Have a project, question, or opportunity?" />
         </Heading>
         <p className="mt-4 max-w-md leading-7 text-muted">
           I&apos;d be glad to hear from you. Email is the best way to get in touch.

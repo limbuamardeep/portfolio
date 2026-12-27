@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft } from "lucide-react";
+import { DecryptText } from "@/components/DecryptText";
 import { formatDate, getWriteup, getWriteups } from "@/lib/writeups";
 
 export async function generateStaticParams() {
@@ -31,7 +32,7 @@ export default async function WriteupPage({
       <header className="max-w-3xl pb-10 pt-12 md:pb-14 md:pt-16">
         <p className="text-sm text-muted">{writeup.tags.join(" · ") || "Writeup"}</p>
         <h1 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-balance md:text-5xl">
-          {writeup.title}
+          <DecryptText text={writeup.title} />
         </h1>
         <p className="mt-5 text-lg leading-8 text-muted">{writeup.summary}</p>
         <time className="mt-5 block text-sm text-muted" dateTime={writeup.date}>

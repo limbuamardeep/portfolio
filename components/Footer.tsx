@@ -13,6 +13,7 @@ export function Footer() {
           <Link className="inline-flex min-h-11 items-center transition-colors hover:text-foreground lg:min-h-0" href="/projects">Work</Link>
           <Link className="inline-flex min-h-11 items-center transition-colors hover:text-foreground lg:min-h-0" href="/projects/secure-vault">Case study</Link>
           <Link className="inline-flex min-h-11 items-center transition-colors hover:text-foreground lg:min-h-0" href="/writeups">Writeups</Link>
+          <a className="inline-flex min-h-11 items-center transition-colors hover:text-foreground lg:min-h-0" href="/amardeep-limbu-cv.pdf" target="_blank" rel="noreferrer">CV</a>
           <Link className="inline-flex min-h-11 items-center transition-colors hover:text-foreground lg:min-h-0" href="/contact">Contact</Link>
         </nav>
         <p>Built with Next.js. &copy; {new Date().getFullYear()} Amardeep Limbu.</p>

@@ -12,6 +12,7 @@ const links = [
   { label: "Work", href: "/projects" },
   { label: "Case study", href: "/projects/secure-vault" },
   { label: "Writeups", href: "/writeups" },
+  { label: "CV", href: "/amardeep-limbu-cv.pdf", external: true },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -59,6 +60,9 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={link.external ? false : undefined}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noreferrer" : undefined}
                 aria-current={current ? "page" : undefined}
                 className={cn(
                   "relative py-2 text-sm transition-colors hover:text-foreground",
@@ -114,6 +118,9 @@ export function Navbar() {
                 <Link
                   href={link.href}
                   tabIndex={menuOpen ? 0 : -1}
+                  prefetch={link.external ? false : undefined}
+                  target={link.external ? "_blank" : undefined}
+                  rel={link.external ? "noreferrer" : undefined}
                   aria-current={current ? "page" : undefined}
                   onClick={() => setMenuOpen(false)}
                   className={cn(

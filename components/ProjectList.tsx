@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
+import { DecryptText } from "@/components/DecryptText";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { cn } from "@/lib/utils";
 
@@ -36,7 +37,7 @@ function ProjectItem({
             featured ? "text-3xl" : "text-xl",
           )}
         >
-          {project.name}
+          <DecryptText text={project.name} />
         </Heading>
         <div className="mt-3">
           <p className="max-w-xl leading-7 text-muted">{project.description}</p>

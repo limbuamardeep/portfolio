@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { DecryptText } from "@/components/DecryptText";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
+import { VaultFlow } from "@/components/VaultFlow";
 import { projects } from "@/data/projects";
 
 const secureVault = projects.find((project) => project.slug === "secure-vault");
@@ -20,7 +22,7 @@ function CaseSection({ title, children }: { title: string; children: ReactNode }
   return (
     <section className="grid gap-6 border-t *:min-w-0 border-border py-12 md:grid-cols-[1fr_2.5fr] md:gap-12 md:py-16">
       <h2 className="self-start text-xl font-semibold tracking-tight text-balance md:sticky md:top-24">
-        {title}
+        <DecryptText text={title} />
       </h2>
       {children}
     </section>
@@ -49,7 +51,7 @@ export default async function SecureVaultCaseStudy({
         <div>
           <p className="text-muted">Application security case study</p>
           <h1 className="page-title mt-4">
-            secure-vault
+            <DecryptText text="secure-vault" />
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-muted md:text-xl">
             A password manager with a Next.js frontend and Flask API, built around
@@ -103,50 +105,7 @@ export default async function SecureVaultCaseStudy({
 
       <CaseSection title="Architecture &amp; data flow">
         <div className="max-w-3xl">
-          <ol className="divide-y divide-border border-y border-border">
-            <li className="grid gap-2 py-5 sm:grid-cols-[3rem_1fr] sm:gap-5">
-              <span className="font-mono text-xs text-muted">01</span>
-              <div>
-                <h3 className="font-medium">Browser to API</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">
-                  The frontend submits vault fields, including the password,
-                  in a JSON request to the Flask API. Transport protection
-                  depends on the deployed HTTPS configuration.
-                </p>
-              </div>
-            </li>
-            <li className="grid gap-2 py-5 sm:grid-cols-[3rem_1fr] sm:gap-5">
-              <span className="font-mono text-xs text-muted">02</span>
-              <div>
-                <h3 className="font-medium">API encrypts the submitted password</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">
-                  The API receives the password as plaintext, then encrypts it
-                  with AES-GCM using the user&apos;s cached data key.
-                </p>
-              </div>
-            </li>
-            <li className="grid gap-2 py-5 sm:grid-cols-[3rem_1fr] sm:gap-5">
-              <span className="font-mono text-xs text-muted">03</span>
-              <div>
-                <h3 className="font-medium">Database stores ciphertext</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">
-                  The encrypted password and entry metadata are stored by the
-                  backend. The data key is wrapped with a password-derived key
-                  and with a recovery key.
-                </p>
-              </div>
-            </li>
-            <li className="grid gap-2 py-5 sm:grid-cols-[3rem_1fr] sm:gap-5">
-              <span className="font-mono text-xs text-muted">04</span>
-              <div>
-                <h3 className="font-medium">Reveal returns plaintext</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">
-                  An authenticated reveal request is decrypted by the API and
-                  the plaintext password is returned to the browser.
-                </p>
-              </div>
-            </li>
-          </ol>
+          <VaultFlow />
           <p className="mt-5 border-l-2 border-accent pl-4 text-sm leading-6 text-foreground">
             Security boundary: the server receives plaintext passwords before
             encrypting them. This is server-side encryption at rest, not

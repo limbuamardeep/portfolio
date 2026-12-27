@@ -1,3 +1,4 @@
+import { DecryptText } from "@/components/DecryptText";
 import { WriteupList } from "@/components/WriteupList";
 import { getWriteups } from "@/lib/writeups";
 
@@ -7,7 +8,7 @@ export default async function WriteupsPage() {
   return (
     <div className="page-width rise-in py-14 md:py-20">
       <header className="max-w-2xl pb-10">
-        <h1 className="page-title">Writeups</h1>
+        <h1 className="page-title"><DecryptText text="Writeups" /></h1>
         <p className="mt-5 text-lg leading-8 text-muted">
           Technical notes and project writeups.
         </p>
