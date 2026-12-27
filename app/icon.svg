@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Amardeep Limbu">
+  <style>
+    .mark { fill: #14151b }
+    .bar { fill: #2a3bd0 }
+    @media (prefers-color-scheme: dark) {
+      .mark { fill: #f0f0f2 }
+      .bar { fill: #a9b4ff }
+    }
+  </style>
+  <path class="mark" d="M4 56 32 8h10v40h18v8H34V20L13 56Z"/>
+  <path class="bar" d="M23.5 38H34v7H19.42Z"/>
+</svg>

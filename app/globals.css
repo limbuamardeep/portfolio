@@ -183,7 +183,8 @@ body {
   inset: 0;
   z-index: 100;
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
   overflow: hidden;
   pointer-events: none;
 }
@@ -204,6 +205,23 @@ body {
   inset: 0 0 0 50%;
   border-right: 0;
   animation-name: door-right;
+}
+
+.intro-logo {
+  --accent: #a9b4ff;
+  position: relative;
+  width: clamp(4.5rem, 16vw, 8rem);
+  background: #14151b;
+  color: #f0f0f2;
+  animation: intro-name-out 200ms ease-in 1.25s both;
+}
+
+.intro-logo path {
+  animation: shutter 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.intro-logo path + path {
+  animation-delay: 400ms;
 }
 
 .intro-name {

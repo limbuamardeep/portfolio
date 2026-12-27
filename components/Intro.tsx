@@ -1,3 +1,5 @@
+import { Logo } from "./Logo";
+
 const NAME = "AMARDEEP LIMBU";
 const GLYPHS = "7F#A09$E3B%C5D8&1X4K@6";
 const ROLL = 7;
@@ -12,6 +14,7 @@ export function Intro() {
       <div className="intro" aria-hidden="true">
         <div className="intro-door" />
         <div className="intro-door" />
+        <Logo className="intro-logo" />
         <p className="intro-name">
           {Array.from(NAME, (letter, index) => (
             <span key={index} className="intro-letter">

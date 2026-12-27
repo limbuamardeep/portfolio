@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/lib/utils";
 
@@ -47,9 +48,10 @@ export function Navbar() {
       <div className="page-width flex h-16 items-center justify-between">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center font-semibold tracking-tight"
+          className="inline-flex min-h-11 items-center gap-2.5 font-semibold tracking-tight"
           aria-label="Amardeep Limbu home"
         >
+          <Logo className="size-7" />
           Amardeep Limbu
         </Link>
 
